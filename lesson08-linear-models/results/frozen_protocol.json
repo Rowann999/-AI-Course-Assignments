@@ -1,0 +1,52 @@
+{
+  "dataset_sha256": "6b8a44d8e5623d899703dff71267019b47bfb3282ef85c422c14b133c700a29d",
+  "seed": 2026,
+  "split": "216 development / 54 test; stratified",
+  "features": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak",
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "continuous": [
+    "age",
+    "trestbps",
+    "chol",
+    "thalach",
+    "oldpeak"
+  ],
+  "categorical": [
+    "sex",
+    "cp",
+    "fbs",
+    "restecg",
+    "exang",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "missing": "median continuous; most frequent categorical within training folds",
+  "encoding": "drop first, dense, unknown ignored; reference is smallest category",
+  "models": [
+    "prior baseline",
+    "GaussianNB",
+    "LDA svd",
+    "Logistic L2 C=1 max_iter=5000"
+  ],
+  "primary": "Logistic prespecified for mixed-input conditional-probability task",
+  "cv": "5 folds x 5 repeats; average 5 held-out probabilities per development record",
+  "threshold_grid": "0.05:0.01:0.95",
+  "threshold_rule": "min 5FN+FP; then closest 0.5; then lower",
+  "threshold": 0.16,
+  "test_rule": "one primary evaluation after saving this file; no tuning on test",
+  "provenance": "reproduction with protocol checkpoint, not instructor-verified prospective blind study"
+}
